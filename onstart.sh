@@ -120,11 +120,12 @@ if ss -ltn 2>/dev/null | grep -q ":$COMFY_PORT "; then
   say "port $COMFY_PORT already listening, ComfyUI left as is"
   exit 0
 fi
-mkdir -p "$H3_LOG_DIR/output" "$H3_LOG_DIR/input"
+mkdir -p "$H3_LOG_DIR/output" "$H3_LOG_DIR/input" "$H3_LOG_DIR/user"
 cd "$COMFY_DIR"
 # shellcheck disable=SC2086
 setsid nohup "$PY" main.py --listen "$COMFY_LISTEN" --port "$COMFY_PORT" \
-  --output-directory "$H3_LOG_DIR/output" --input-directory "$H3_LOG_DIR/input" ${COMFY_ARGS:-} \
+  --output-directory "$H3_LOG_DIR/output" --input-directory "$H3_LOG_DIR/input" \
+  --user-directory "$H3_LOG_DIR/user" --temp-directory "$H3_LOG_DIR" ${COMFY_ARGS:-} \
   >>"$H3_LOG_DIR/comfyui.log" 2>&1 < /dev/null &
 echo $! > "$H3_LOG_DIR/comfyui.pid"
 for _ in $(seq 1 300); do

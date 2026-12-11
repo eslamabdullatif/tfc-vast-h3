@@ -21,7 +21,7 @@ Image: `ghcr.io/eslamabdullatif/tfc-vast-h3:latest` (also `:comfy0.47.0-torch2.1
 | Env | `-e H3_SET=default` (or `full`); optional `-e HF_TOKEN=...` for higher HF rate limits |
 | Ports | none; ComfyUI listens on 127.0.0.1:8188, reach it with `ssh -L 8188:127.0.0.1:8188 ...` |
 
-The on-start call returns at once and keeps working in the background. Watch it with `tail -f /workspace/h3-onstart.log`; the last line is `READY: ...` with the total time. ComfyUI logs to `/workspace/comfyui.log`, outputs go to `/workspace/output`, inputs to `/workspace/input`.
+The on-start call returns at once and keeps working in the background. Watch it with `tail -f /workspace/h3-onstart.log`; the last line is `READY: ...` with the total time. ComfyUI logs to `/workspace/comfyui.log`; outputs, inputs, user settings and temp live in `/workspace/output`, `/workspace/input`, `/workspace/user`, `/workspace/temp`.
 
 ## Model sets (`models.txt`)
 
