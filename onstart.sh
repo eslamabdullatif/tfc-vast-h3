@@ -47,6 +47,12 @@ case "$H3_SET" in
 esac
 
 say "h3-onstart set=$H3_SET models=$H3_MODELS_DIR"
+# SSH shells don't inherit this env; record the set for run_job.py and login shells
+if [ "${H3_DRY_RUN:-0}" != 1 ]; then
+  { mkdir -p /etc/tfc && printf 'H3_SET=%s\nCOMFY_PORT=%s\n' "$H3_SET" "$COMFY_PORT" > /etc/tfc/h3.env &&
+    printf 'set -a; . /etc/tfc/h3.env; set +a\n' > /etc/profile.d/tfc-h3.sh; } 2>/dev/null ||
+    say "could not write /etc/tfc/h3.env (not root?); export H3_SET=$H3_SET in job shells"
+fi
 mapfile -t PLAN < <(grep -vE '^[[:space:]]*(#|$)' "$MODELS_TXT" | awk -v w="$want" '$1 ~ w' | grep -E "${H3_ONLY:-.}")
 [ ${#PLAN[@]} -gt 0 ] || { say "no files selected"; exit 2; }
 
