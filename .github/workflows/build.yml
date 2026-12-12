@@ -12,7 +12,7 @@ permissions:
 
 env:
   IMAGE: ghcr.io/${{ github.repository_owner }}/tfc-vast-h3
-  VERSION_TAG: comfy0.47.0-torch2.14.1-cu130
+  VERSION_TAG: comfy0.47.0-torch2.14.1-cu130-r2
 
 jobs:
   build:
@@ -61,3 +61,10 @@ jobs:
           docker pull -q "$IMAGE:sha-${{ github.sha }}"
           docker image ls "$IMAGE" --format '{{.Tag}} {{.Size}}'
           docker run --rm "$IMAGE:sha-${{ github.sha }}" bash -c 'python -V && python -c "import torch,torchvision,torchaudio;print(torch.__version__,torch.version.cuda,torchvision.__version__,torchaudio.__version__,torch._C._cuda_getArchFlags())" && cd /opt/ComfyUI && timeout 300 python main.py --cpu --quick-test-for-ci && H3_DRY_RUN=1 /opt/tfc/onstart.sh'
+
+      - name: C compiler for Triton's JIT
+        run: |
+          IMG="$IMAGE:sha-${{ github.sha }}"
+          INC=$(docker run --rm "$IMG" python -c 'import sysconfig;print(sysconfig.get_paths()["include"])')
+          printf '#include <Python.h>\nint main(void){return 0;}\n' | docker run --rm -i "$IMG" gcc -fsyntax-only -I"$INC" -x c -
+          echo "gcc + Python.h OK"

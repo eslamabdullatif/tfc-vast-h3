@@ -2,7 +2,7 @@
 
 A public Docker image that turns a rented vast.ai GPU box into a MiniMax-H3 ComfyUI server: stock ComfyUI v0.47.0 (H3 nodes are native, no custom nodes), Python 3.12.16, torch 2.14.1+cu130, every Python package pinned. Model weights are not in the image; `onstart.sh` pulls them from their public Hugging Face repos at start, in parallel, resumable and size-checked.
 
-Image: `ghcr.io/eslamabdullatif/tfc-vast-h3:latest` (also `:comfy0.47.0-torch2.14.1-cu130` and `:sha-<commit>`), built by `.github/workflows/build.yml`.
+Image: `ghcr.io/eslamabdullatif/tfc-vast-h3:latest` (also `:comfy0.47.0-torch2.14.1-cu130-r2`, which adds gcc + libc6-dev for Triton's JIT, and `:sha-<commit>`), built by `.github/workflows/build.yml`.
 
 ## Host requirements
 

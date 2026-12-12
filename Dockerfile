@@ -19,7 +19,7 @@ ENV DEBIAN_FRONTEND=noninteractive \
     PYTHONUNBUFFERED=1
 
 RUN apt-get update \
- && apt-get install -y --no-install-recommends ca-certificates curl git procps iproute2 tini \
+ && apt-get install -y --no-install-recommends ca-certificates curl git procps iproute2 tini gcc libc6-dev \
  && rm -rf /var/lib/apt/lists/*
 
 RUN curl -LsSf "https://astral.sh/uv/${UV_VERSION}/install.sh" | env UV_INSTALL_DIR=/opt/uv UV_NO_MODIFY_PATH=1 sh \
